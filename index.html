@@ -69,9 +69,20 @@
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://thibautjombart.github.io/ctscore/">ctscore</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gesistsa.github.io/rio/" class="external-link">rio</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; Some optional R packages were not installed and therefore some file formats are not supported. Check file support with show_unsupported_formats()</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tibble.tidyverse.org/" class="external-link">tibble</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Attaching package: 'dplyr'</span></span>
+<span><span class="co">#&gt; The following objects are masked from 'package:stats':</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;     filter, lag</span></span>
+<span><span class="co">#&gt; The following objects are masked from 'package:base':</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; Need help getting started? Try the R Graphics Cookbook:</span></span>
+<span><span class="co">#&gt; https://r-graphics.org</span></span>
 <span></span>
 <span><span class="co">## use the path to your own file in practice</span></span>
 <span></span>
@@ -346,30 +357,201 @@
 <p>We can use <code><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble()</a></code> to flatten the <code>ctdata</code> object into a single data frame, joining the <code>risk</code> table onto each exposure. The argument <code>by_contact</code> indicates whether to return one row per contact (TRUE) or one row per exposure (FALSE, default):</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble</a></span><span class="op">(</span><span class="va">xs</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">score</span>, n <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 10</span></span>
-<span><span class="co">#&gt;   contact_id  date exposure_type infection_proba location last_visit_date infected</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;                   &lt;dbl&gt; &lt;chr&gt;              &lt;dbl&gt; &lt;lgl&gt;   </span></span>
-<span><span class="co">#&gt; 1 13             1 funeral                   0.9 hotspot                5 TRUE    </span></span>
-<span><span class="co">#&gt; 2 13             8 funeral                   0.9 hotspot                5 TRUE    </span></span>
-<span><span class="co">#&gt; 3 13            28 household                 0.2 hotspot                5 TRUE    </span></span>
-<span><span class="co">#&gt; 4 21             1 funeral                   0.9 new_city              NA TRUE    </span></span>
-<span><span class="co">#&gt; 5 21            17 household                 0.2 new_city              NA TRUE    </span></span>
-<span><span class="co">#&gt; 6 21            30 household                 0.2 new_city              NA TRUE    </span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: onset_date &lt;dbl&gt;, p_infected &lt;dbl&gt;, score &lt;dbl&gt;</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">score</span>, n <span class="op">=</span> <span class="fl">6</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+</colgroup>
+<thead><tr>
+<th align="left">contact_id</th>
+<th align="right">date</th>
+<th align="left">exposure_type</th>
+<th align="right">infection_proba</th>
+<th align="left">location</th>
+<th align="right">last_visit_date</th>
+<th align="left">infected</th>
+<th align="right">onset_date</th>
+<th align="right">p_infected</th>
+<th align="right">score</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left">13</td>
+<td align="right">1</td>
+<td align="left">funeral</td>
+<td align="right">0.9</td>
+<td align="left">hotspot</td>
+<td align="right">5</td>
+<td align="left">TRUE</td>
+<td align="right">14</td>
+<td align="right">0.992</td>
+<td align="right">0.988865</td>
+</tr>
+<tr>
+<td align="left">13</td>
+<td align="right">8</td>
+<td align="left">funeral</td>
+<td align="right">0.9</td>
+<td align="left">hotspot</td>
+<td align="right">5</td>
+<td align="left">TRUE</td>
+<td align="right">14</td>
+<td align="right">0.992</td>
+<td align="right">0.988865</td>
+</tr>
+<tr>
+<td align="left">13</td>
+<td align="right">28</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">hotspot</td>
+<td align="right">5</td>
+<td align="left">TRUE</td>
+<td align="right">14</td>
+<td align="right">0.992</td>
+<td align="right">0.988865</td>
+</tr>
+<tr>
+<td align="left">21</td>
+<td align="right">1</td>
+<td align="left">funeral</td>
+<td align="right">0.9</td>
+<td align="left">new_city</td>
+<td align="right">NA</td>
+<td align="left">TRUE</td>
+<td align="right">5</td>
+<td align="right">0.936</td>
+<td align="right">0.919941</td>
+</tr>
+<tr>
+<td align="left">21</td>
+<td align="right">17</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">new_city</td>
+<td align="right">NA</td>
+<td align="left">TRUE</td>
+<td align="right">5</td>
+<td align="right">0.936</td>
+<td align="right">0.919941</td>
+</tr>
+<tr>
+<td align="left">21</td>
+<td align="right">30</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">new_city</td>
+<td align="right">NA</td>
+<td align="left">TRUE</td>
+<td align="right">5</td>
+<td align="right">0.936</td>
+<td align="right">0.919941</td>
+</tr>
+</tbody>
+</table>
 <p>The contact (ID 13) has the highest score because they had multiple exposures, including several funeral exposures, and were last seen 26 days ago (on day 5, current day is 31), so there was ample time for symptoms to have appeared since then. In fact, the linelist recorded that this contact was infected and developed symptoms on day 14.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble</a></span><span class="op">(</span><span class="va">xs</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_min</a></span><span class="op">(</span><span class="va">score</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 5 × 10</span></span>
-<span><span class="co">#&gt;   contact_id  date exposure_type infection_proba location   last_visit_date infected</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;chr&gt;                   &lt;dbl&gt; &lt;chr&gt;                &lt;dbl&gt; &lt;lgl&gt;   </span></span>
-<span><span class="co">#&gt; 1 16            29 household                 0.2 hotspot                 NA FALSE   </span></span>
-<span><span class="co">#&gt; 2 23            27 funeral                   0.9 local_town              30 FALSE   </span></span>
-<span><span class="co">#&gt; 3 27            19 household                 0.2 local_town              NA TRUE    </span></span>
-<span><span class="co">#&gt; 4 18            10 household                 0.2 local_town              28 FALSE   </span></span>
-<span><span class="co">#&gt; 5 18            24 household                 0.2 local_town              28 FALSE   </span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: onset_date &lt;dbl&gt;, p_infected &lt;dbl&gt;, score &lt;dbl&gt;</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_min</a></span><span class="op">(</span><span class="va">score</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="10%">
+</colgroup>
+<thead><tr>
+<th align="left">contact_id</th>
+<th align="right">date</th>
+<th align="left">exposure_type</th>
+<th align="right">infection_proba</th>
+<th align="left">location</th>
+<th align="right">last_visit_date</th>
+<th align="left">infected</th>
+<th align="right">onset_date</th>
+<th align="right">p_infected</th>
+<th align="right">score</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left">16</td>
+<td align="right">29</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">hotspot</td>
+<td align="right">NA</td>
+<td align="left">FALSE</td>
+<td align="right">NA</td>
+<td align="right">0.20</td>
+<td align="right">0.0131462</td>
+</tr>
+<tr>
+<td align="left">23</td>
+<td align="right">27</td>
+<td align="left">funeral</td>
+<td align="right">0.9</td>
+<td align="left">local_town</td>
+<td align="right">30</td>
+<td align="left">FALSE</td>
+<td align="right">NA</td>
+<td align="right">0.90</td>
+<td align="right">0.0895186</td>
+</tr>
+<tr>
+<td align="left">27</td>
+<td align="right">19</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">local_town</td>
+<td align="right">NA</td>
+<td align="left">TRUE</td>
+<td align="right">24</td>
+<td align="right">0.20</td>
+<td align="right">0.1670237</td>
+</tr>
+<tr>
+<td align="left">18</td>
+<td align="right">10</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">local_town</td>
+<td align="right">28</td>
+<td align="left">FALSE</td>
+<td align="right">NA</td>
+<td align="right">0.36</td>
+<td align="right">0.1756559</td>
+</tr>
+<tr>
+<td align="left">18</td>
+<td align="right">24</td>
+<td align="left">household</td>
+<td align="right">0.2</td>
+<td align="left">local_town</td>
+<td align="right">28</td>
+<td align="left">FALSE</td>
+<td align="right">NA</td>
+<td align="right">0.36</td>
+<td align="right">0.1756559</td>
+</tr>
+</tbody>
+</table>
 <p>The lowest scoring contact had a single ‘weak’ exposure only 2 days ago, so that it is unlikely that the individual has been infected, and if they have been, it is unlikely that they have developed symptoms yet.</p>
 </div>
 </div>

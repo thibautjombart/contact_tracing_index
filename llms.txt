@@ -23,9 +23,20 @@ you would read your own data from csv or xlsx files.
 
 library(ctscore)
 library(rio)
+#> Some optional R packages were not installed and therefore some file formats are not supported. Check file support with show_unsupported_formats()
 library(tibble)
 library(dplyr)
+#> 
+#> Attaching package: 'dplyr'
+#> The following objects are masked from 'package:stats':
+#> 
+#>     filter, lag
+#> The following objects are masked from 'package:base':
+#> 
+#>     intersect, setdiff, setequal, union
 library(ggplot2)
+#> Need help getting started? Try the R Graphics Cookbook:
+#> https://r-graphics.org
 
 ## use the path to your own file in practice
 
@@ -352,18 +363,18 @@ whether to return one row per contact (TRUE) or one row per exposure
 ``` r
 
 as_tibble(xs) |>
-  slice_max(score, n = 6)
-#> # A tibble: 6 × 10
-#>   contact_id  date exposure_type infection_proba location last_visit_date infected
-#>   <chr>      <dbl> <chr>                   <dbl> <chr>              <dbl> <lgl>   
-#> 1 13             1 funeral                   0.9 hotspot                5 TRUE    
-#> 2 13             8 funeral                   0.9 hotspot                5 TRUE    
-#> 3 13            28 household                 0.2 hotspot                5 TRUE    
-#> 4 21             1 funeral                   0.9 new_city              NA TRUE    
-#> 5 21            17 household                 0.2 new_city              NA TRUE    
-#> 6 21            30 household                 0.2 new_city              NA TRUE    
-#> # ℹ 3 more variables: onset_date <dbl>, p_infected <dbl>, score <dbl>
+  slice_max(score, n = 6) %>% 
+  knitr::kable()
 ```
+
+| contact_id | date | exposure_type | infection_proba | location | last_visit_date | infected | onset_date | p_infected | score |
+|:---|---:|:---|---:|:---|---:|:---|---:|---:|---:|
+| 13 | 1 | funeral | 0.9 | hotspot | 5 | TRUE | 14 | 0.992 | 0.988865 |
+| 13 | 8 | funeral | 0.9 | hotspot | 5 | TRUE | 14 | 0.992 | 0.988865 |
+| 13 | 28 | household | 0.2 | hotspot | 5 | TRUE | 14 | 0.992 | 0.988865 |
+| 21 | 1 | funeral | 0.9 | new_city | NA | TRUE | 5 | 0.936 | 0.919941 |
+| 21 | 17 | household | 0.2 | new_city | NA | TRUE | 5 | 0.936 | 0.919941 |
+| 21 | 30 | household | 0.2 | new_city | NA | TRUE | 5 | 0.936 | 0.919941 |
 
 The contact (ID 13) has the highest score because they had multiple
 exposures, including several funeral exposures, and were last seen 26
@@ -374,17 +385,17 @@ that this contact was infected and developed symptoms on day 14.
 ``` r
 
 as_tibble(xs) |>
-  slice_min(score, n = 4)
-#> # A tibble: 5 × 10
-#>   contact_id  date exposure_type infection_proba location   last_visit_date infected
-#>   <chr>      <dbl> <chr>                   <dbl> <chr>                <dbl> <lgl>   
-#> 1 16            29 household                 0.2 hotspot                 NA FALSE   
-#> 2 23            27 funeral                   0.9 local_town              30 FALSE   
-#> 3 27            19 household                 0.2 local_town              NA TRUE    
-#> 4 18            10 household                 0.2 local_town              28 FALSE   
-#> 5 18            24 household                 0.2 local_town              28 FALSE   
-#> # ℹ 3 more variables: onset_date <dbl>, p_infected <dbl>, score <dbl>
+  slice_min(score, n = 4) %>% 
+  knitr::kable()
 ```
+
+| contact_id | date | exposure_type | infection_proba | location | last_visit_date | infected | onset_date | p_infected | score |
+|:---|---:|:---|---:|:---|---:|:---|---:|---:|---:|
+| 16 | 29 | household | 0.2 | hotspot | NA | FALSE | NA | 0.20 | 0.0131462 |
+| 23 | 27 | funeral | 0.9 | local_town | 30 | FALSE | NA | 0.90 | 0.0895186 |
+| 27 | 19 | household | 0.2 | local_town | NA | TRUE | 24 | 0.20 | 0.1670237 |
+| 18 | 10 | household | 0.2 | local_town | 28 | FALSE | NA | 0.36 | 0.1756559 |
+| 18 | 24 | household | 0.2 | local_town | 28 | FALSE | NA | 0.36 | 0.1756559 |
 
 The lowest scoring contact had a single ‘weak’ exposure only 2 days ago,
 so that it is unlikely that the individual has been infected, and if
