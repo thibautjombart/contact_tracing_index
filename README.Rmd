@@ -198,7 +198,8 @@ The argument `by_contact` indicates whether to return one row per contact (TRUE)
 
 ```{r}
 as_tibble(xs) |>
-  slice_max(score, n = 6)
+  slice_max(score, n = 6) %>% 
+  knitr::kable()
 ```
 
 The contact (ID 13) has the highest score because they had multiple 
@@ -206,7 +207,8 @@ exposures, including several funeral exposures, and were last seen 26 days ago (
 
 ```{r}
 as_tibble(xs) |>
-  slice_min(score, n = 4)
+  slice_min(score, n = 4) %>% 
+  knitr::kable()
 ```
 
 The lowest scoring contact had a single 'weak' 
